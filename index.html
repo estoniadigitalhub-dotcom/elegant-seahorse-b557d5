@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Claude AI Complete Mastery Bundle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #132040;
+    --navy-light: #1e3058;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-pale: #f5e9c8;
+    --white: #ffffff;
+    --off-white: #f7f5f0;
+    --text-muted: #8a9ab8;
+    --border: rgba(201, 168, 76, 0.2);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 5%;
+    background: rgba(10, 22, 40, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.55rem 1.4rem;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 8rem 5% 5rem;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201, 168, 76, 0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(30, 48, 88, 0.6) 0%, transparent 60%),
+      linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 100%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 0%, transparent 70%);
+  }
+
+  .hero-content {
+    position: relative;
+    max-width: 860px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.1s forwards;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 7vw, 5.2rem);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.25s forwards;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto 3rem;
+    line-height: 1.8;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.55s forwards;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 1rem 2.5rem;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.15);
+    transform: translateX(-100%);
+    transition: transform 0.3s;
+  }
+
+  .btn-primary:hover::after { transform: translateX(0); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,168,76,0.3); }
+
+  .hero-price {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .hero-price strong {
+    color: var(--gold-light);
+    font-size: 1.4rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 5rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s forwards;
+    flex-wrap: wrap;
+  }
+
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 0.35rem;
+  }
+
+  /* ─── SECTION COMMON ─── */
+  section { padding: 6rem 5%; }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+
+  .section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 1.25rem;
+  }
+
+  .section-heading em { font-style: italic; color: var(--gold); }
+
+  .section-sub {
+    color: var(--text-muted);
+    font-weight: 300;
+    max-width: 560px;
+    line-height: 1.8;
+  }
+
+  /* ─── WHAT YOU GET ─── */
+  .courses-section { background: var(--navy-mid); }
+
+  .courses-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .courses-header .section-sub { margin: 0 auto; }
+
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .course-card {
+    background: var(--navy-mid);
+    padding: 2.5rem;
+    position: relative;
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .course-card:hover { background: var(--navy-light); }
+
+  .course-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--gold);
+    transition: height 0.35s;
+  }
+
+  .course-card:hover::before { height: 100%; }
+
+  .course-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: rgba(201,168,76,0.15);
+    line-height: 1;
+    margin-bottom: 1rem;
+    transition: color 0.3s;
+  }
+
+  .course-card:hover .course-num { color: rgba(201,168,76,0.35); }
+
+  .course-icon {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+  }
+
+  .course-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .course-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .course-tag {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--border);
+    padding: 0.25rem 0.65rem;
+  }
+
+  /* ─── WHO THIS IS FOR ─── */
+  .for-section {
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 6rem 5%;
+  }
+
+  .for-list { list-style: none; margin-top: 2rem; }
+
+  .for-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: #cdd5e0;
+    line-height: 1.5;
+  }
+
+  .for-list li::before {
+    content: '→';
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 0.05rem;
+    font-size: 0.8rem;
+  }
+
+  /* ─── PRICING ─── */
+  .pricing-section {
+    background: var(--navy-mid);
+    text-align: center;
+  }
+
+  .pricing-card {
+    max-width: 580px;
+    margin: 3rem auto 0;
+    border: 1px solid var(--gold);
+    padding: 3.5rem;
+    position: relative;
+    background: linear-gradient(135deg, rgba(201,168,76,0.04) 0%, transparent 60%);
+  }
+
+  .pricing-card::before {
+    content: 'COMPLETE BUNDLE';
+    position: absolute;
+    top: -0.65rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    padding: 0.2rem 1rem;
+  }
+
+  .price-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .price-currency {
+    font-size: 2rem;
+    vertical-align: top;
+    margin-top: 0.8rem;
+    display: inline-block;
+  }
+
+  .price-note {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin: 0.5rem 0 2rem;
+    font-weight: 300;
+  }
+
+  .pricing-includes {
+    list-style: none;
+    text-align: left;
+    margin: 1.5rem 0 2.5rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+  }
+
+  .pricing-includes li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    font-size: 0.85rem;
+    color: #cdd5e0;
+  }
+
+  .pricing-includes li::before {
+    content: '✓';
+    color: var(--gold);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .guarantee {
+    margin-top: 1.5rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials-section { background: var(--navy); }
+
+  .testimonials-header { text-align: center; margin-bottom: 3.5rem; }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .testimonial {
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    background: rgba(30,48,88,0.2);
+    transition: border-color 0.3s;
+  }
+
+  .testimonial:hover { border-color: rgba(201,168,76,0.5); }
+
+  .testimonial-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    color: var(--gold);
+    line-height: 0.5;
+    margin-bottom: 1.25rem;
+    opacity: 0.5;
+  }
+
+  .testimonial-text {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: #cdd5e0;
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .author-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: var(--navy-light);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--gold);
+  }
+
+  .author-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  .author-role {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  /* ─── FINAL CTA ─── */
+  .final-cta {
+    background: var(--navy-mid);
+    text-align: center;
+    padding: 7rem 5%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .final-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(201,168,76,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .final-cta .section-heading { font-size: clamp(2.2rem, 5vw, 3.8rem); margin-bottom: 1rem; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .footer-logo span { color: var(--gold); }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .for-section {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .hero-stats { gap: 2rem; }
+    .pricing-card { padding: 2.5rem 1.75rem; }
+    footer { flex-direction: column; text-align: center; }
+  }
+
+  /* ─── STRIPE SECURE BADGE ─── */
+  .stripe-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-top: 1rem;
+  }
+
+  .stripe-badge svg { opacity: 0.5; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Claude <span>AI</span> Mastery</div>
+  <a href="https://buy.stripe.com/9B6dRb63m5fS5Nw4yzdwc01" class="nav-cta" target="_blank">Enrol Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">8 Premium Courses · Complete Bundle</div>
+    <h1>Master <em>Claude AI</em><br>From Zero to Expert</h1>
+    <p class="hero-sub">
+      The most comprehensive Claude AI education available — covering prompting, coding, automation, business systems, and passive income generation in one complete bundle.
+    </p>
+    <div class="hero-cta-group">
+      <a href="https://buy.stripe.com/9B6dRb63m5fS5Nw4yzdwc01" class="btn-primary" target="_blank">Get the Complete Bundle</a>
+      <div class="hero-price">
+        One-time payment<br>
+        <strong>€297</strong>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">8</div>
+        <div class="stat-label">Courses Included</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100+</div>
+        <div class="stat-label">Lessons</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Lifetime Access</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">30</div>
+        <div class="stat-label">Day Guarantee</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="courses-section">
+  <div class="courses-header reveal">
+    <div class="section-label">What's Included</div>
+    <h2 class="section-heading">Eight Courses.<br><em>One Complete System.</em></h2>
+    <p class="section-sub">Every course is designed to build on the last — from foundational knowledge to advanced business application.</p>
+  </div>
+
+  <div class="courses-grid">
+
+    <div class="course-card reveal">
+      <div class="course-num">01</div>
+      <div class="course-icon">🧠</div>
+      <div class="course-title">Claude Mastery</div>
+      <div class="course-desc">Master Claude AI from first principles to advanced usage. Learn to harness the full power of Claude for productivity, creativity, and business impact.</div>
+      <div class="course-tag">Foundation</div>
+    </div>
+
+    <div class="course-card reveal">
+      <div class="course-num">02</div>
+      <div class="course-icon">✍️</div>
+      <div class="course-title">Claude Prompt Mastery</div>
+      <div class="course-desc">Advanced prompting techniques that unlock Claude's full potential. Craft precise, powerful prompts that deliver exceptional results every time.</div>
+      <div class="course-tag">Prompting</div>
+    </div>
+
+    <div class="course-card reveal">
+      <div class="course-num">03</div>
+      <div class="course-icon">🏢</div>
+      <div class="course-title">AI Business Systems</div>
+      <div class="course-desc">Build complete AI-powered business systems. Automate workflows, scale operations, and create sustainable competitive advantage with Claude.</div>
+      <div class="course-tag">Business</div>
+    </div>
+
+    <div class="course-card reveal">
+      <div class="course-num">04</div>
+      <div class="course-icon">🖥️</div>
+      <div class="course-title">Claude Cowork Mastery</div>
+      <div class="course-desc">Master Claude's desktop automation capabilities. Streamline file management and task automation — no developer experience required.</div>
+      <div class="course-tag">Automation</div>
+    </div>
+
+    <div class="course-card reveal">
+      <div class="course-num">05</div>
+      <div class="course-icon">⚙️</div>
+      <div class="course-title">Claude Code Mastery</div>
+      <div class="course-desc">From scratch to advanced. Build real applications, automate development tasks, and become a power user of AI-assisted software engineering.</div>
+      <div class="course-tag">Development</div>
+    </div>
+
+    <div class="course-card reveal">
+      <div class="course-num">06</div>
+      <div class="course-icon">💰</div>
+      <div class="course-title">Passive Income Using Claude</div>
+      <div class="course-desc">Discover proven strategies to generate passive income streams using Claude. Build products, services, and automated income systems powered by AI.</div>
+      <div class="course-tag">Income</div>
+    </div>
+
+    <div class="course-card reveal">
+      <div class="course-num">07</div>
+      <div class="course-icon">🚀</div>
+      <div class="course-title">Build Real Projects Using Claude Code</div>
+      <div class="course-desc">Hands-on project-based learning. Move from simple scripts to full applications — ship real, production-quality software with AI assistance.</div>
+      <div class="course-tag">Projects</div>
+    </div>
+
+    <div class="course-card reveal">
+      <div class="course-num">08</div>
+      <div class="course-icon">⚡</div>
+      <div class="course-title">n8n Automation Systems Mastery</div>
+      <div class="course-desc">Build powerful no-code automation workflows that integrate Claude, external APIs, and business tools. Automate anything — no coding background needed.</div>
+      <div class="course-tag">Automation</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHO THIS IS FOR -->
+<div style="background: var(--navy);">
+  <div class="for-section">
+    <div class="reveal">
+      <div class="section-label">Who This Is For</div>
+      <h2 class="section-heading">Built for People Who Want <em>Results</em></h2>
+      <p class="section-sub">Whether you're starting fresh or scaling an existing business, this bundle gives you the exact skills to work smarter with AI.</p>
+    </div>
+    <div class="reveal">
+      <ul class="for-list">
+        <li>Entrepreneurs wanting to build AI-powered products and services</li>
+        <li>Professionals looking to automate repetitive tasks and reclaim time</li>
+        <li>Freelancers ready to offer premium AI-powered services to clients</li>
+        <li>Developers who want to accelerate output with Claude Code</li>
+        <li>Business owners building scalable systems without a tech team</li>
+        <li>Anyone serious about generating income with Claude AI</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="testimonials-header reveal">
+    <div class="section-label">Student Results</div>
+    <h2 class="section-heading">What Our Students <em>Say</em></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial reveal">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">The AI Business Systems module alone transformed how I run my agency. I've automated 60% of my client workflows in under a month.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">MK</div>
+        <div>
+          <div class="author-name">Marc K.</div>
+          <div class="author-role">Digital Agency Owner</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial reveal">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">Claude Code Mastery changed everything. I shipped my first SaaS product in two weeks — something I'd been trying to do for two years.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">SR</div>
+        <div>
+          <div class="author-name">Sofia R.</div>
+          <div class="author-role">Indie Developer</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial reveal">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">The n8n automation course is extraordinary. I now run automations that would have cost me €3,000/month in software subscriptions.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">TL</div>
+        <div>
+          <div class="author-name">Thomas L.</div>
+          <div class="author-role">Operations Consultant</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section reveal">
+  <div class="section-label">Investment</div>
+  <h2 class="section-heading">One Price.<br><em>Everything Included.</em></h2>
+  <p class="section-sub" style="margin: 0 auto;">No subscriptions. No upsells. Access all 8 courses immediately with a single one-time payment.</p>
+
+  <div class="pricing-card">
+    <div class="price-amount">
+      <span class="price-currency">€</span>PRICE
+    </div>
+    <p class="price-note">One-time payment · Lifetime access · Instant delivery</p>
+
+    <ul class="pricing-includes">
+      <li>Claude Mastery — Foundation Course</li>
+      <li>Claude Prompt Mastery — Advanced Techniques</li>
+      <li>AI Business Systems — Complete Framework</li>
+      <li>Claude Cowork Mastery — Desktop Automation</li>
+      <li>Claude Code Mastery — Full Development Course</li>
+      <li>Passive Income Using Claude — Income Systems</li>
+      <li>Build Real Projects Using Claude Code</li>
+      <li>n8n Automation Systems Mastery</li>
+    </ul>
+
+    <a href="https://buy.stripe.com/9B6dRb63m5fS5Nw4yzdwc01" class="btn-primary" target="_blank" style="width:100%; text-align:center; display:block;">
+      Enrol in the Complete Bundle
+    </a>
+
+    <div class="stripe-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.25 3.75 10.15 9 11.25C17.25 21.15 21 16.25 21 11V5L12 1z"/></svg>
+      Secured by Stripe · 256-bit SSL Encryption
+    </div>
+
+    <p class="guarantee">🛡️ 30-day money-back guarantee. No questions asked.</p>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="section-label reveal">Ready to Begin?</div>
+  <h2 class="section-heading reveal">The AI Advantage<br><em>Starts Today</em></h2>
+  <p class="section-sub reveal" style="margin: 0.75rem auto 2.5rem;">Join hundreds of professionals who are already building faster, earning more, and working smarter with Claude AI.</p>
+  <a href="https://buy.stripe.com/9B6dRb63m5fS5Nw4yzdwc01" class="btn-primary reveal" target="_blank">Get Instant Access — €297</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Claude <span>AI</span> Mastery</div>
+  <div class="footer-copy">© 2026 Claude AI Mastery. All rights reserved. · Powered by Stripe</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+        observer.unobserve(el.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
